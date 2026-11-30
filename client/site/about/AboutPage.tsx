@@ -59,21 +59,21 @@ function Counter({ target }: { target: number }) {
 }
 
 const POPULAR = [
-	{ image: 'popular-1.jpg', name: 'دوبل برگر' },
-	{ image: 'popular-2.jpg', name: 'کیک کاراملی' },
-	{ image: 'popular-3.jpg', name: 'هات نارگیل' },
-	{ image: 'popular-4.jpg', name: 'بشقاب انگلیسی' },
-	{ image: 'popular-5.jpg', name: 'رد نایت' },
-	{ image: 'popular-6.jpg', name: 'پاستا آلفردو' },
+	{ image: 'popular-1.webp', name: 'دوبل برگر' },
+	{ image: 'popular-2.webp', name: 'کیک کاراملی' },
+	{ image: 'popular-3.webp', name: 'هات نارگیل' },
+	{ image: 'popular-4.webp', name: 'بشقاب انگلیسی' },
+	{ image: 'popular-5.webp', name: 'رد نایت' },
+	{ image: 'popular-6.webp', name: 'پاستا آلفردو' },
 ];
 
 const FEATURES = [
-	{ image: 'burger.jpg', alt: 'برگر', title: 'Signature Burgers', desc: 'گوشت آبدار، نان تازه و طعمی فراموش‌نشدنی' },
-	{ image: 'coffee.jpg', alt: 'قهوه', title: 'Premium Coffee', desc: 'عطر دلنشین و طعمی که روزت را می‌سازد' },
-	{ image: 'salad.jpg', alt: 'سالاد', title: 'Fresh Salads', desc: 'تازه، سالم و سرشار از طعم‌های طبیعی' },
+	{ image: 'burger.webp', alt: 'برگر', title: 'Signature Burgers', desc: 'گوشت آبدار، نان تازه و طعمی فراموش‌نشدنی' },
+	{ image: 'coffee.webp', alt: 'قهوه', title: 'Premium Coffee', desc: 'عطر دلنشین و طعمی که روزت را می‌سازد' },
+	{ image: 'salad.webp', alt: 'سالاد', title: 'Fresh Salads', desc: 'تازه، سالم و سرشار از طعم‌های طبیعی' },
 ];
 
-const GALLERY = ['gallery-1.jpg', 'gallery-2.jpg', 'gallery-3.jpg', 'gallery-4.jpg'];
+const GALLERY = ['gallery-1.webp', 'gallery-2.webp', 'gallery-3.webp', 'gallery-4.webp'];
 
 // The pin of src/brand.ts. Before, the map embedded the old café's Google listing, whose card showed its name.
 const PIN = `${BRAND.contact.location.lat},${BRAND.contact.location.lng}`;

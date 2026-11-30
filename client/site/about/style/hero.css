@@ -27,7 +27,7 @@ position: relative;
 .s-hero__bg {
 position: absolute;
 	inset: -15%;
-	background-image: url("/images/hero-bg.jpg");
+	background-image: url("/images/hero-bg.webp");
 	background-size: cover;
 	background-position: center;
 }
@@ -131,7 +131,7 @@ position: relative;
 .s-hero__bg {
 position: absolute;
 	inset: -15%;
-	background-image: url("/images/hero-bg.jpg");
+	background-image: url("/images/hero-bg.webp");
 	background-size: cover;
 	background-position: center;
 	will-change: transform;
@@ -247,7 +247,7 @@ position: relative;
 .s-hero__bg {
 position: absolute;
 	inset: -15%; 
-	background-image: url("/images/hero-bg.jpg");
+	background-image: url("/images/hero-bg.webp");
 	background-size: cover;
 	background-position: center;
 	will-change: transform;

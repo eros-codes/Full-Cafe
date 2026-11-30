@@ -1,17 +1,20 @@
 import 'dotenv/config';
 
 const isProd = process.env.NODE_ENV === 'production';
+// A public demo (a portfolio or a client preview): production in every other way, but SMS codes are printed
+// to the server log (SMS_MODE="console") and payments go to the Zarinpal sandbox. Never set on a real café.
+const isDemo = process.env.DEMO_MODE === 'true';
 
 if (isProd && (!process.env.JWT_SECRET || !process.env.ADMIN_JWT_SECRET)) {
 	throw new Error('JWT_SECRET و ADMIN_JWT_SECRET باید در production تنظیم شوند؛ اجرا با مقدار پیش‌فرض مجاز نیست.');
 }
-if (isProd && !process.env.ZARINPAL_MERCHANT_ID) {
+if (isProd && !isDemo && !process.env.ZARINPAL_MERCHANT_ID) {
 	throw new Error('ZARINPAL_MERCHANT_ID باید در production تنظیم شود.');
 }
-if (isProd && process.env.PAYMENT_MODE !== 'live') {
+if (isProd && !isDemo && process.env.PAYMENT_MODE !== 'live') {
 	throw new Error('در production باید PAYMENT_MODE="live" تنظیم شود؛ وگرنه پرداخت‌ها به درگاه آزمایشی می‌روند و پولی دریافت نمی‌شود.');
 }
-if (isProd && process.env.SMS_MODE === 'console') {
+if (isProd && !isDemo && process.env.SMS_MODE === 'console') {
 	throw new Error('در production نباید SMS_MODE="console" باشد؛ در این حالت هیچ پیامکی ارسال نمی‌شود.');
 }
 if (isProd && !process.env.DATABASE_URL) {
@@ -24,6 +27,9 @@ if (isProd && !process.env.APP_URL) {
 }
 if (isProd && process.env.APP_URL?.startsWith('http://')) {
 	console.warn('⚠️  هشدار: APP_URL روی http تنظیم شده؛ برای درگاه پرداخت و کوکی‌های secure باید https باشد.');
+}
+if (isProd && isDemo) {
+	console.warn('⚠️  DEMO_MODE=true: پیامک‌ها فقط در لاگ چاپ می‌شوند و پرداخت به درگاه آزمایشی می‌رود. برای کافه‌ی واقعی این خط را حذف کن.');
 }
 // حتی خارج از production هم اگه از کلید پیش‌فرض استفاده می‌شه، باید واضح دیده بشه
 if (!process.env.JWT_SECRET || !process.env.ADMIN_JWT_SECRET) {
@@ -46,6 +52,7 @@ export const config = {
 	paymentMode: (process.env.PAYMENT_MODE === 'live' ? 'live' : 'sandbox') as 'live' | 'sandbox',
 	zarinpalMerchantId: process.env.ZARINPAL_MERCHANT_ID || '',
 	isProd,
+	isDemo,
 	isTest: process.env.NODE_ENV === 'test',
 	/**
 	 * How many proxies stand in front of the app (nginx = 1, Cloudflare + nginx = 2). req.ip, and with it every
