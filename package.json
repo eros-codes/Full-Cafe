@@ -16,6 +16,7 @@
 		"prisma:deploy": "prisma migrate deploy",
 		"prisma:studio": "prisma studio",
 		"db:seed": "tsx prisma/seed.ts",
+		"db:mock": "tsx prisma/seed-mock.ts",
 		"db:export-menu": "tsx prisma/export-menu.ts",
 		"db:export-tables": "tsx prisma/export-tables.ts",
 		"db:export-games": "tsx prisma/export-games.ts",
