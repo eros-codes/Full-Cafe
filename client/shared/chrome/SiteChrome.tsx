@@ -286,7 +286,7 @@ export function MobileDrawer({ drawer, links }: { drawer: Drawer; links: LinkKey
 }
 
 /** The same credit line on every page. */
-const CREDIT = 'Made with love 🤍 by tab studio';
+const CREDIT = 'Made with love 🤍 by Tab Studio';
 
 export function SiteFooter({ links, className }: { links: LinkKey[]; className?: string }) {
 	const shown = useShownLinks(links);
